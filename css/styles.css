@@ -883,6 +883,13 @@ body.loading { overflow: hidden; }
 .ticket__v--big { font-size: 25px; font-weight: 800; }
 .ticket__item { display: flex; justify-content: space-between; gap: 8px; font-size: 20px; font-weight: 700; padding: 5px 0; }
 .ticket__item--tot { font-size: 26px; font-weight: 800; padding-top: 7px; }
+
+/* Item do pedido: nome (+ observação, na mesma linha) em cima, preço numa
+   linha só dele embaixo — evita nome comprido colidir com o preço num
+   cupom estreito. */
+.ticket__iname { font-size: 20px; font-weight: 700; padding-top: 5px; }
+.ticket__iprice { font-size: 20px; font-weight: 700; text-align: right; padding-bottom: 5px; }
+
 .ticket__sub { font-size: 16px; font-weight: 700; color: #444; padding: 0 0 5px 8px; }
 .ticket__foot { margin-top: 8px; font-size: 15px; font-weight: 700; color: #444; text-align: center; }
 

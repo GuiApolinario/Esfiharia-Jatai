@@ -3,10 +3,10 @@
    Também mobile first: o dono precisa mexer no cardápio pelo celular.
    ========================================================================== */
 
-import { $, $$, categoryIconHtml, dateTimeBR, escapeHtml, isImageIcon, maskPhone, money, onlyDigits, parseMoney, shrinkImage, toast } from './utils.js?v=27';
-import { isConfigured, SETUP_MESSAGE } from './supabase.js?v=27';
-import { ESFIHA } from './icons.js?v=27';
-import * as data from './data.js?v=27';
+import { $, $$, categoryIconHtml, dateTimeBR, escapeHtml, isImageIcon, maskPhone, money, onlyDigits, parseMoney, shrinkImage, toast } from './utils.js?v=28';
+import { isConfigured, SETUP_MESSAGE } from './supabase.js?v=28';
+import { ESFIHA } from './icons.js?v=28';
+import * as data from './data.js?v=28';
 
 const PADRAO = { primary: '#c8102e', accent: '#f2b233' };
 
@@ -379,12 +379,9 @@ function ticketHtml(o) {
   const items = (o.order_items || []).map((i) => {
     const addons = (i.order_item_addons || []).map((a) => a.addon_name_snapshot).join(', ');
     return `
-      <div class="ticket__item">
-        <span>${i.quantity}x ${escapeHtml(i.product_name_snapshot)}</span>
-        <span>${money(i.subtotal_cents)}</span>
-      </div>
+      <div class="ticket__iname">${i.quantity}x ${escapeHtml(i.product_name_snapshot)}${i.notes ? ` — ${escapeHtml(i.notes)}` : ''}</div>
       ${addons ? `<div class="ticket__sub">+ ${escapeHtml(addons)}</div>` : ''}
-      ${i.notes ? `<div class="ticket__sub">obs: ${escapeHtml(i.notes)}</div>` : ''}`;
+      <div class="ticket__iprice">${money(i.subtotal_cents)}</div>`;
   }).join('');
 
   return `
@@ -429,12 +426,9 @@ function ticketOrderBlock(o) {
   const items = (o.order_items || []).map((i) => {
     const addons = (i.order_item_addons || []).map((a) => a.addon_name_snapshot).join(', ');
     return `
-      <div class="ticket__item">
-        <span>${i.quantity}x ${escapeHtml(i.product_name_snapshot)}</span>
-        <span>${money(i.subtotal_cents)}</span>
-      </div>
+      <div class="ticket__iname">${i.quantity}x ${escapeHtml(i.product_name_snapshot)}${i.notes ? ` — ${escapeHtml(i.notes)}` : ''}</div>
       ${addons ? `<div class="ticket__sub">+ ${escapeHtml(addons)}</div>` : ''}
-      ${i.notes ? `<div class="ticket__sub">obs: ${escapeHtml(i.notes)}</div>` : ''}`;
+      <div class="ticket__iprice">${money(i.subtotal_cents)}</div>`;
   }).join('');
 
   return `

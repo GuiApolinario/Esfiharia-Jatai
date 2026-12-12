@@ -8,16 +8,16 @@ const CACHE = 'caixa-v1';
 const SHELL = [
   '/caixa.html',
   '/manifest-caixa.json',
-  '/css/styles.css?v=27',
-  '/css/admin.css?v=27',
-  '/css/caixa.css?v=27',
-  '/js/caixa.js?v=27',
-  '/js/caixa-cart.js?v=27',
-  '/js/utils.js?v=27',
-  '/js/data.js?v=27',
-  '/js/icons.js?v=27',
-  '/js/supabase.js?v=27',
-  '/js/config.js?v=27',
+  '/css/styles.css?v=28',
+  '/css/admin.css?v=28',
+  '/css/caixa.css?v=28',
+  '/js/caixa.js?v=28',
+  '/js/caixa-cart.js?v=28',
+  '/js/utils.js?v=28',
+  '/js/data.js?v=28',
+  '/js/icons.js?v=28',
+  '/js/supabase.js?v=28',
+  '/js/config.js?v=28',
 ];
 
 self.addEventListener('install', (event) => {

@@ -5,11 +5,11 @@
    O total mostrado aqui é só para a interface; o valor oficial vem do banco.
    ========================================================================== */
 
-import { $, $$, categoryIconHtml, dateTimeBR, escapeHtml, isValidPhone, maskPhone, money, toast } from './utils.js?v=27';
-import { fetchCatalog, createOrder } from './data.js?v=27';
-import * as cart from './cart.js?v=27';
-import { ESFIHA, placeholder } from './icons.js?v=27';
-import { availableDays, isOpenNow, todayHoursLabel, pickupLabel, timeLabel, dateKey, WEEKDAYS } from './schedule.js?v=27';
+import { $, $$, categoryIconHtml, dateTimeBR, escapeHtml, isValidPhone, maskPhone, money, toast } from './utils.js?v=28';
+import { fetchCatalog, createOrder } from './data.js?v=28';
+import * as cart from './cart.js?v=28';
+import { ESFIHA, placeholder } from './icons.js?v=28';
+import { availableDays, isOpenNow, todayHoursLabel, pickupLabel, timeLabel, dateKey, WEEKDAYS } from './schedule.js?v=28';
 
 const state = {
   store: null,
@@ -668,12 +668,9 @@ function showConfirmation(order) {
 function ticketItemHtml({ qty, name, addons, notes, cents }) {
   const addonsText = (addons || []).map((a) => a.name).join(', ');
   return `
-      <div class="ticket__item">
-        <span>${qty}x ${escapeHtml(name)}</span>
-        <span>${money(cents)}</span>
-      </div>
+      <div class="ticket__iname">${qty}x ${escapeHtml(name)}${notes ? ` — ${escapeHtml(notes)}` : ''}</div>
       ${addonsText ? `<div class="ticket__sub">+ ${escapeHtml(addonsText)}</div>` : ''}
-      ${notes ? `<div class="ticket__sub">obs: ${escapeHtml(notes)}</div>` : ''}`;
+      <div class="ticket__iprice">${money(cents)}</div>`;
 }
 
 /** Recibo do cliente no mesmo formato de cupom usado no painel — mesmas
